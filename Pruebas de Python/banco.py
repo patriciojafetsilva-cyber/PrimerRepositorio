@@ -17,11 +17,11 @@ def retirar(saldo):
 
       elif saldo >= cantidad:
             saldo -= cantidad
-            print(f"{cantidad} retirados con exito!")
+            print(f"{cantidad:.2f} retirados con exito. Tu nuevo saldo es de {saldo:.2f}")
             return saldo
 
       else:
-            print(f"Fondos insuficientes tienes {saldo}")
+            print(f"Fondos insuficientes tienes {saldo:.2f}")
             return saldo
 
 def agregar(saldo):
@@ -33,7 +33,7 @@ def agregar(saldo):
 
       if cantidad > 0:
             saldo += cantidad
-            print(f"{cantidad} agregados con exito!")
+            print(f"{cantidad:.2f} agregados con exito. Tu nuevo saldo es de {saldo:.2f}")
             return saldo
       else:
             print("No puedes agregar 0 o negativos!")
@@ -69,7 +69,7 @@ while True:
       opcion = input("Selecciona una opcion por su numero: ")
 
       if opcion == "1":
-            print(f"Su saldo es de {saldo}")
+            print(f"Su saldo es de {saldo:.2f}")
 
       elif opcion == "2":
             saldo = retirar(saldo)

@@ -4,28 +4,6 @@ usuario_correcto = "admin"
 contrasena_correcta = "1234"
 saldo = 999
 
-print("Bienvenido al banco")
-
-while True:
-        usuario = input("Ingrese su usario: ").lower()
-        clave = input("Ingresa tu clave: ")
-
-        if usuario == usuario_correcto and clave == contrasena_correcta:
-            print("Exito")
-            break    
-        else:
-              print("Intenta de nuevo!")
-    
-print("Que desea hacer en el banco")
-print("1 ver saldo")
-print("2 retirar")
-print("3 agregar dinero")
-print("4 salir")
-print("")
-
-def saldo_a_ver():
-      print(f"{saldo} es tu dinero")
-
 def retirar(saldo):
       try:
             cantidad = float(input("Cuanto desea retirar: "))
@@ -33,16 +11,18 @@ def retirar(saldo):
             print("Eso no es un numero!")
             return saldo
 
-      if saldo >= cantidad:
+      if cantidad <= 0:
+            print("No puedes retirar 0 o negativos!")
+            return saldo
+
+      elif saldo >= cantidad:
             saldo -= cantidad
             print(f"{cantidad} retirados con exito!")
             return saldo
 
-      elif saldo < cantidad:
+      else:
             print(f"Fondos insuficientes tienes {saldo}")
             return saldo
-      else:
-            print("No valido")
 
 def agregar(saldo):
       try:
@@ -55,11 +35,34 @@ def agregar(saldo):
             saldo += cantidad
             print(f"{cantidad} agregados con exito!")
             return saldo
-      elif cantidad <= 0:
+      else:
             print("No puedes agregar 0 o negativos!")
             return saldo
-      else:
-            print("No valido!")
+
+print("Bienvenido al banco")
+intentos = 3
+
+while intentos > 0:
+        usuario = input("Ingrese su usuario: ").lower()
+        clave = input("Ingresa tu clave: ")
+
+        if usuario == usuario_correcto and clave == contrasena_correcta:
+            print("Exito")
+            break    
+        else:
+              intentos -= 1
+              print(f"Intenta de nuevo!, intentos restantes: {intentos}")
+
+if intentos == 0:
+      print("Te has quedado sin intentos!")
+      exit()
+    
+print("Que desea hacer en el banco")
+print("1 ver saldo")
+print("2 retirar")
+print("3 agregar dinero")
+print("4 salir")
+print("")
 
 while True:
       
@@ -75,7 +78,7 @@ while True:
             saldo = agregar(saldo)
 
       elif opcion == "4":
-            print("Haz salido con exito!")
+            print("Has salido con exito!")
             break
       else:
             print("Opcion no valida!")
